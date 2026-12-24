@@ -1,42 +1,65 @@
 "use client";
-import React from "react";
-import Input from "../Input";
+
 import { MessageIcon } from "@/assets/icons";
+import { useForm } from "@/lib/useForm";
 import Button from "../Button";
+import Field from "../Field";
+import { FormFailed, ThankYou } from "../FormMessage";
+
+const rules = {
+  email: { required: "Enter your email address", format: "email" },
+};
 
 const BusinessSection = () => {
+  const { field, formProps, sent, sending, failed } = useForm("call", rules);
+
   return (
-    <article className="bg-[#F9FAFB] ">
-      <section className="md:container mx-auto px-4 py-[64px] md:py-[120px]">
-        <div className="flex justify-center">
-          <div className="space-y-[16px] max-w-[672px] text-center">
-            <h3 className="text-[#23262F] font-extrabold text-[36px] md:text-[48px] leading-none font-dmsans">
-              Ready to bring your business to the mobile world?
-            </h3>
-            <p className="text-[#6B7280] text-xl font-geist">
-              Let’s make it happen. Book your free 30-minute consultation now!
-            </p>
-            <div className="flex flex-col lg:flex-row gap-4 items-end justify-center w-full mt-8">
-              <div className="lg:w-fit w-full">
-                <Input
-                  placeholder="Enter your email"
-                  border="border-[#D1D5DB] border-[1px]"
-                  background="white"
-                  textColor="text-[#6B7280] placeholder:text-sm text-sm"
-                  icon={<MessageIcon />}
+    <section id="call" className="scroll-mt-20 bg-surface-tint">
+      <div className="mx-auto px-4 py-[64px] md:container md:py-[120px]">
+        <div className="mx-auto max-w-[672px] space-y-[16px] text-center">
+          <h2 className="font-dmsans text-[36px] font-extrabold leading-none text-ink md:text-[48px]">
+            Shall we talk about your app this week?
+          </h2>
+          <p className="font-geist text-xl text-muted">
+            Leave your email address and choose a time for a first call with us.
+          </p>
+          {sent ? (
+            <ThankYou
+              light
+              title="Thank you!"
+              text="The next step is a time that suits us both."
+            />
+          ) : (
+            <form {...formProps}>
+              <div className="mt-8 flex w-full flex-col items-start justify-center gap-4 lg:flex-row">
+                <div className="w-full lg:w-[300px]">
+                  <Field
+                    light
+                    small
+                    hideLabel
+                    {...field("email")}
+                    label="Email"
+                    placeholder="Enter your email"
+                    type="email"
+                    autoComplete="email"
+                    icon={<MessageIcon />}
+                    height="h-[48px] md:h-[52px]"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  text="Plan a call"
+                  disabled={sending}
                   height="h-[48px] md:h-[52px]"
+                  width="w-full lg:w-fit"
                 />
               </div>
-              <Button
-                text="Book now"
-                height="h-[48px] md:h-[52px]"
-                width="w-full lg:w-fit"
-              />
-            </div>
-          </div>
+              {failed && <FormFailed light />}
+            </form>
+          )}
         </div>
-      </section>
-    </article>
+      </div>
+    </section>
   );
 };
 

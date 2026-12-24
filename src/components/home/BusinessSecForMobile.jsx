@@ -1,29 +1,27 @@
-"use client";
-import Link from "next/link";
-import React from "react";
 import Button from "../Button";
 import BusinessCarousel from "./BusinessCarousel";
+import { businessHeading, businessText } from "./data";
 
 const BusinessSecForMobile = () => {
   return (
-    <section className="w-full block lg:hidden">
-      <section className="container px-8 md:px-4 mx-auto pt-[64px] pb-[128px]">
-        <h6 className="text-[40px] leading-[48px] font-extrabold md:font-semibold text-[#23262F] font-dmsans">
-          Why Your Business Needs a Wappr-Built App
-        </h6>
-        <p className="my-4 text-sm lg:text-2xl font-geist text-[#777E90]">
-          Unlock growth, streamline operations, and enhance customer engagement
-          with a tailor-made Wappr solution.
-        </p>
+    <section className="block w-full lg:hidden">
+      <div className="container mx-auto px-8 pb-[128px] pt-[64px] md:px-4">
+        <h2 className="font-dmsans text-[36px] font-extrabold leading-[1.2] text-ink min-[375px]:text-[40px] md:font-semibold">
+          {businessHeading}
+        </h2>
+        <p className="my-4 font-geist text-sm text-muted">{businessText}</p>
         <div className="flex justify-center">
-          <Link href="/pricing" className="w-full">
-            <Button text="View packages" weight="font-medium" />
-          </Link>
+          <Button
+            href="/pricing"
+            text="View plans"
+            weight="font-medium"
+            width="w-full sm:w-auto sm:mr-auto"
+          />
         </div>
         <div className="mt-[48px]">
           <BusinessCarousel />
         </div>
-      </section>
+      </div>
     </section>
   );
 };

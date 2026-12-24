@@ -1,10 +1,14 @@
-import { Logo } from "@/assets/icons";
+import { LogoMark } from "./Logo";
 
 const Loader = () => {
   return (
-    <div className="fixed inset-0 z-[999] w-screen h-screen bg-white text-black font-bold grid place-items-center text-[30px]">
+    <div
+      role="status"
+      className="fixed inset-0 z-[999] grid h-screen w-screen place-items-center bg-white"
+    >
+      <span className="sr-only">Loading</span>
       <div className="animate-ping">
-        <Logo />
+        <LogoMark />
       </div>
     </div>
   );

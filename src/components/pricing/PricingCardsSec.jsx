@@ -1,217 +1,174 @@
 "use client";
 
-import { CheckedIcon } from "@/assets/icons";
-import Button from "../Button";
 import Image from "next/image";
 import { useState } from "react";
+import { CheckedIcon } from "@/assets/icons";
+import appStore from "@/assets/images/pricing/app-store.png";
+import googlePlay from "@/assets/images/pricing/google-play.png";
+import Button from "../Button";
 
-const features = [
-  "Android/IOS Apps",
-  "Unlimited push notifications",
-  "Managed & maintained for you",
-  "Published on Apple store",
-  "Published on Play store",
-  "Dedicated account manager",
+const periods = [
+  { id: "monthly", label: "Monthly", short: "mo", long: "per month" },
+  { id: "yearly", label: "Yearly", short: "yr", long: "per year" },
 ];
 
-const featuresTwo = [
-  "MacOS application (published on Mac Store)",
-  "Windows application (Published on Windows store)",
-  "Linux application",
-];
+const starter = {
+  name: "Starter",
+  prices: { monthly: "$79", yearly: "$790" },
+  line: "Everything you need to go live",
+  features: [
+    "iOS app for iPhone",
+    "Android app",
+    "Published in the App Store",
+    "Published on Google Play",
+    "Support by email",
+    "Small updates after launch",
+  ],
+};
 
-const monthlyPrice = ["97", "67"];
-const yearlyPrice = ["970", "670"];
+const business = {
+  name: "Business",
+  prices: { monthly: "$129", yearly: "$1,290" },
+  line: "For orders, bookings and regulars",
+  features: [
+    "Payments in your app",
+    "Bookings in your app",
+    "Push notifications",
+    "Priority support",
+  ],
+};
 
 const PricingCardsSec = () => {
-  const [activeTab, setActiveTab] = useState("monthly");
+  const [period, setPeriod] = useState(periods[0]);
   return (
-    <section>
-      <div className="mt-4 mb-8 flex md:hidden items-center bg-[#1C64F233] border border-[#0000001A] rounded-full max-w-[400px] mx-auto">
-        {["monthly", "yearly"].map((tab, i) => (
-          <button
-            className={`rounded-full py-[9px] px-6 capitalize text-white text-sm font-medium font-geist flex-1 ${
-              activeTab === tab ? "opacity-100" : "opacity-50"
-            }`}
-            key={i}
-            onClick={() => setActiveTab(tab)}
-            style={{
-              background:
-                activeTab === tab
-                  ? "linear-gradient(180deg, #3772FF 0%, rgba(55, 114, 255, 0.2) 100%)"
-                  : "transparent",
-              border:
-                activeTab === tab
-                  ? "1px solid #3772ff"
-                  : "1px solid transparent",
-            }}
-          >
-            {tab}
-          </button>
-        ))}
+    <div>
+      <div
+        role="group"
+        aria-label="Billing period"
+        className="mx-auto mb-8 mt-4 flex max-w-[400px] items-center rounded-full border border-white/10 bg-white/5 md:mb-0 md:mt-8"
+      >
+        {periods.map((item) => {
+          const active = item.id === period.id;
+          return (
+            <button
+              type="button"
+              key={item.id}
+              aria-pressed={active}
+              onClick={() => setPeriod(item)}
+              className={`flex-1 rounded-full border px-6 py-[9px] font-geist text-sm font-medium transition-colors ${
+                active
+                  ? "border-brand bg-brand text-white"
+                  : "border-transparent text-muted-dark hover:text-white"
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mt-8 lg:mt-[57px] justify-items-center">
-        <PricingCard
-          price={activeTab === "monthly" ? monthlyPrice : yearlyPrice}
-        />
+      <div className="mt-8 grid grid-cols-1 justify-items-center gap-8 lg:mt-[57px] lg:grid-cols-2 lg:gap-16">
+        <PricingCard plan={starter} period={period} side="lg:ml-auto">
+          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+            <Feature text="Done for you" />
+            <Feature text="First version in two weeks" />
+          </div>
+        </PricingCard>
+        <PricingCard plan={business} period={period} side="lg:mr-auto">
+          <div className="border-t border-dashed border-night-line/10 pt-4">
+            <h3 className="font-geist text-base font-medium text-white">
+              Includes everything in Starter.
+            </h3>
+            <ul className="mt-4 flex flex-col gap-4">
+              <li>
+                <Feature text="iOS and Android app" />
+              </li>
+              <li className="opacity-85">
+                <Feature text="Published in both stores" />
+              </li>
+              <li className="opacity-70">
+                <Feature text="Small updates after launch" />
+              </li>
+            </ul>
+          </div>
+        </PricingCard>
       </div>
-    </section>
+    </div>
   );
 };
 
 export default PricingCardsSec;
 
-const PricingCard = ({ price, activeTab }) => {
+const PricingCard = ({ plan, period, side, children }) => {
   return (
-    <>
-      {/* Card one */}
-      <div className="rounded-xl p-px bg-gradient-to-b from-[#ffffff6e] to-[#1919198e] to-[90%] max-w-[460px] w-full h-max ml-auto">
-        <div className="pricing_card bg-[#3131319d] p-4 md:p-8 rounded-xl w-full max-w-[460px] lg:ml-auto h-max">
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-[15px] p-px bg-gradient-to-b from-[#bbcfff] to-[#bbcfff33] to-[90%]">
-              <h6 className="cost bg-[#3768DD] text-center py-1 px-3 rounded-full text-white text-sm font-geist h-[29px]">
-                $0 up-front cost
-              </h6>
-            </div>
-            <p className="text-white text-center text-2xl font-semibold font-dmsans ">
-              Business plan
-            </p>
-            <h6 className="text-[72px] font-semibold font-geist text-[#5959594A] price leading-none">
-              ${price[0]}{" "}
-              <span className="text-[36px]">
-                /{activeTab === "monthly" ? "mo" : "yr"}
-              </span>
-            </h6>
-            <p className="text-base font-geist text-[#8B949E]">
-              7 day money back guarantee
-            </p>
-          </div>
-          <div className="mt-8 flex flex-col gap-4">
-            {features.map((list, i) => (
-              <List key={i} list={list} />
+    <div
+      className={`h-max w-full max-w-[460px] rounded-xl bg-gradient-to-b from-white/40 to-night-section/50 to-[90%] p-px ${side}`}
+    >
+      <div className="pricing_card h-max w-full rounded-xl bg-night-glass/60 p-4 md:p-8">
+        <div className="flex flex-col items-center gap-4">
+          <p className="cost h-[29px] rounded-full bg-brand px-3 py-1 text-center font-geist text-sm text-white">
+            $0 upfront
+          </p>
+          <h2 className="text-center font-dmsans text-2xl font-semibold text-white">
+            {plan.name}
+          </h2>
+          <p
+            aria-live="polite"
+            className="price whitespace-nowrap font-geist text-[48px] font-semibold leading-none text-muted-dark min-[375px]:text-[60px] sm:text-[72px]"
+          >
+            {plan.prices[period.id]}{" "}
+            <span aria-hidden="true" className="text-[28px] sm:text-[36px]">
+              /{period.short}
+            </span>
+            <span className="sr-only">{period.long}</span>
+          </p>
+          <p className="text-center font-geist text-base text-white/80">
+            {plan.line}
+          </p>
+        </div>
+        <div className="mt-8 flex flex-col gap-4">
+          <ul className="flex flex-col gap-4">
+            {plan.features.map((feature) => (
+              <li key={feature}>
+                <Feature text={feature} />
+              </li>
             ))}
-            <div className="flex items-center justify-center gap-12">
-              <Image
-                src="/assets/images/pricing/andriod.png"
-                width={38}
-                height={40}
-                alt="andriod"
-              />
-              <Image
-                src="/assets/images/pricing/app.png"
-                width={38}
-                height={40}
-                alt="app"
-              />
-            </div>
-            <div className="mt-4 flex flex-col sm:flex-row gap-4">
-              {["Done for you service", "Built in 7 days"].map((list, i) => (
-                <List key={i} list={list} />
-              ))}
-            </div>
-            <Button
-              text="Get started"
-              width="w-full"
-              bg="bg-white text-[#000]"
-              weight="font-medium"
-              radius="rounded-lg"
-              border="border border-transparent"
+          </ul>
+          <div className="flex items-center justify-center gap-12">
+            <Image
+              src={googlePlay}
+              alt="Google Play"
+              className="h-[40px] w-[38px]"
+            />
+            <Image
+              src={appStore}
+              alt="App Store"
+              className="h-[40px] w-[38px]"
             />
           </div>
+          {children}
+          <Button
+            href="/contact-us#message"
+            aria-label={`Get started with ${plan.name}`}
+            text="Get started"
+            width="w-full"
+            weight="font-medium"
+            radius="rounded-lg"
+          />
         </div>
       </div>
-      {/* Card two */}
-      <div className="rounded-xl p-px bg-gradient-to-b from-[#ffffff6e] to-[#1919198e] to-[90%] max-w-[460px] w-full h-max mr-auto">
-        <div className="pricing_card bg-[#3131319d] p-4 md:p-8 rounded-xl w-full max-w-[460px] lg:mr-auto">
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-[15px] p-px bg-gradient-to-b from-[#bbcfff] to-[#bbcfff33] to-[90%]">
-              <h6 className="cost bg-[#3768DD] text-center py-1 px-3 rounded-full text-white text-sm font-geist">
-                $0 up-front cost
-              </h6>
-            </div>
-            <p className="text-white text-center text-2xl font-semibold font-dmsans ">
-              Business plan
-            </p>
-            <h6 className="text-[72px] font-semibold font-geist text-[#5959594A] price leading-none">
-              ${price[1]}{" "}
-              <span className="text-[36px]">
-                /{activeTab === "yearly" ? "mo" : "yr"}
-              </span>
-            </h6>
-            <p className="text-base font-geist text-[#8B949E]">
-              7 day money back guarantee
-            </p>
-          </div>
-          <div className="mt-8 flex flex-col gap-4">
-            {featuresTwo.map((list, i) => (
-              <List key={i} list={list} />
-            ))}
-            <div className="flex items-center justify-between md:justify-center gap-5 md:gap-12">
-              <Image
-                src="/assets/images/pricing/andriod.png"
-                width={38}
-                height={40}
-                alt="andriod"
-              />
-              <Image
-                src="/assets/images/pricing/windows.png"
-                width={38}
-                height={40}
-                alt="windows"
-              />
-              <Image
-                src="/assets/images/pricing/linux.png"
-                width={38}
-                height={40}
-                alt="linux"
-              />
-              <Image
-                src="/assets/images/pricing/app.png"
-                width={38}
-                height={40}
-                alt="app"
-              />
-            </div>
-            <div className="pt-4 border-t border-[#F8F8F817] border-dashed">
-              <h6 className="text-white text-base font-medium font-geist">
-                Includes everything in Business plan.
-              </h6>
-              <div className="mt-4 flex flex-col gap-4">
-                {[
-                  "Android/IOS Apps",
-                  "Unlimited push notifications",
-                  "Managed & maintained for you",
-                ].map((list, i) => (
-                  <List key={i} list={list} i={i} />
-                ))}
-              </div>
-            </div>
-            <Button
-              text="Get started"
-              width="w-full"
-              bg="bg-white text-[#000]"
-              weight="font-medium"
-              radius="rounded-lg"
-              border="border border-transparent"
-            />
-          </div>
-        </div>
-      </div>
-    </>
+    </div>
   );
 };
 
-const List = ({ list, i }) => {
+const Feature = ({ text }) => {
   return (
-    <div
-      className={`flex items-center gap-[10px] ${
-        i == 0 ? "opacity-70" : i == 1 ? "opacity-40" : i === 2 && "opacity-15"
-      }`}
-    >
-      <div className="size-[16px] mb-[2px] sm:mb-[6px]">
+    <span className="flex items-start gap-[10px]">
+      <span className="mt-[3px] size-[18px] shrink-0">
         <CheckedIcon />
-      </div>
-      <p className={`text-base font-medium text-[#FFFFFF90]`}>{list}</p>
-    </div>
+      </span>
+      <span className="font-geist text-base font-medium text-white/80">
+        {text}
+      </span>
+    </span>
   );
 };

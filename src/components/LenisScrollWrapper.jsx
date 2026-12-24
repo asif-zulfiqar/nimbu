@@ -1,28 +1,29 @@
 "use client";
 
 import Lenis from "lenis";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 let lenis;
 
 const LenisScrollWrapper = ({ children }) => {
   useEffect(() => {
-    lenis = new Lenis({
-      smooth: true,
-      smoothTouch: true,
-      direction: "vertical",
-    });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    lenis = new Lenis();
+    let frame;
     const raf = (time) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+      lenis?.raf(time);
+      frame = requestAnimationFrame(raf);
     };
-    requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(frame);
       lenis.destroy();
+      lenis = undefined;
     };
   }, []);
+
   return <div>{children}</div>;
 };
 

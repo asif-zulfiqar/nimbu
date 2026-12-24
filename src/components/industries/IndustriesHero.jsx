@@ -1,37 +1,39 @@
 import Image from "next/image";
+import arch from "@/assets/images/industries/arch.png";
+import archMobile from "@/assets/images/industries/arch-mobile.png";
 
 const IndustriesHero = () => {
   return (
-    <article className="px-4 w-full">
-      <section className="bg-[#000000] rounded-[20px]">
-        <section className="container mx-auto pt-[47px] md:pt-[67px]">
+    <section className="w-full px-4">
+      <div className="rounded-[20px] bg-night">
+        <div className="container mx-auto pt-[47px] md:pt-[67px]">
           <div className="px-6 md:px-4">
-          <h1 className="text-white text-center text-[38px] md:text-[85px] font-bold md:font-extrabold font-dmsans max-w-[900px] mx-auto leading-none">
-            No Matter Your Industry, We’ve Got You Covered
-          </h1>
-          <p className="mt-4 md:mt-6 text-[#8B949E] text-base font-medium font-geist text-center max-w-[639px] mx-auto">
-            From retail to real estate, Wappr builds apps that enhance customer
-            experiences, streamline operations, and drive growth for businesses
-            of all kinds.
-          </p>
+            <h1 className="mx-auto max-w-[900px] text-center font-dmsans text-[38px] font-bold leading-none text-white md:text-[85px] md:font-extrabold">
+              Whatever You Do, There Is an App in It
+            </h1>
+            <p className="mx-auto mt-4 max-w-[639px] text-center font-geist text-base font-medium text-muted-dark md:mt-6">
+              From the corner café to the estate agent, Nimbu builds apps that
+              make life easier for your customers, lighter for your team and
+              better for your business.
+            </p>
           </div>
           <Image
-            src="/assets/images/industries/industry-hero.png"
-            width={993}
-            height={993}
-            className="w-full mt-0 lg:mt-[-3rem] xl:mt-[-7rem] hidden md:block"
-            alt={`image`}
-          ></Image>
+            src={arch}
+            sizes="(min-width: 768px) 95vw, 1px"
+            priority
+            className="mt-0 hidden h-auto w-full md:block lg:mt-[-3rem] xl:mt-[-7rem]"
+            alt=""
+          />
           <Image
-            src="/assets/images/industries/industry-hero-mobx.png"
-            width={993}
-            height={993}
-            className="w-full mt-0 lg:mt-[-3rem] xl:mt-[-7rem] block md:hidden"
-            alt={`image`}
-          ></Image>
-        </section>
-      </section>
-    </article>
+            src={archMobile}
+            sizes="(min-width: 768px) 1px, 95vw"
+            priority
+            className="mt-0 block h-auto w-full md:hidden"
+            alt=""
+          />
+        </div>
+      </div>
+    </section>
   );
 };
 

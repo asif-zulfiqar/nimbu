@@ -1,26 +1,39 @@
+import why1 from "@/assets/images/home/why-1.webp";
+import why2 from "@/assets/images/home/why-2.webp";
+import why3 from "@/assets/images/home/why-3.webp";
+import why4 from "@/assets/images/home/why-4.webp";
+
+export const businessHeading = "Why Your Business Deserves an App of Its Own";
+export const businessText =
+  "Win repeat visits, take work off your team and stay close to your customers with an app Nimbu shapes around you.";
+
 export const businessData = [
   {
-    image: "/assets/images/home/image-1.png",
-    title: "Reach Your Customers Anytime, Anywhere",
+    image: why1,
+    alt: "Woman reading her phone at a café table",
+    title: "Stay One Tap Away From Your Regulars",
     description:
-      "With your own mobile app, you’re just a tap away from your customers. Push notifications, exclusive offers, and easy access to your products and services keep your brand at their fingertips, making it easier to build customer loyalty and drive sales.",
+      "Your icon sits on your customers’ phones, right next to the apps they open every day. They find your opening hours, your offers and your products in seconds, so the next visit or order is always easy to start.",
   },
   {
-    image: "/assets/images/home/image-2.png",
-    title: "Make It Easy for Customers to Connect",
+    image: why2,
+    alt: "Two colleagues going through plans beside a laptop",
+    title: "Make Every Step Simple for Customers",
     description:
-      "Wappr-built apps simplify the way your customers interact with your business. From quick product browsing to seamless booking or ordering, we design each app to make your business accessible, engaging, and user-friendly.",
+      "Looking, choosing, booking and paying should never feel like work. We plan each Nimbu app around the few things your customers do most, and keep every screen clear, quick and pleasant to use.",
   },
   {
-    image: "/assets/images/home/image-3.png",
-    title: "Stand Out with a Professional Presence",
+    image: why3,
+    alt: "Woman writing the word feedback on a whiteboard",
+    title: "Look as Good on a Phone as in Person",
     description:
-      "Nothing says credibility like your own app on the App Store and Google Play. Wappr's custom-designed apps enhance your brand image, showing customers you’re serious about quality, convenience, and professionalism.",
+      "An app in the App Store and on Google Play shows that you take your business seriously. We design yours with your colours, your pictures and your tone of voice, so it feels like you from the first screen.",
   },
   {
-    image: "/assets/images/home/image-4.png",
-    title: "Enjoy Peace of Mind with Full Maintenance & Updates",
+    image: why4,
+    alt: "Two developers checking code on a large screen",
+    title: "Leave the Technical Side to Us",
     description:
-      "Forget about the technical hassles. Wappr takes care of all maintenance and updates, ensuring your app runs smoothly and stays current without any extra work from you. Focus on growing your business – we’ve got the rest covered.",
+      "Phones change, stores change their rules, and small things need fixing. Nimbu looks after all of that and makes small updates when you need them. You run your business, and your app keeps up with it.",
   },
 ];

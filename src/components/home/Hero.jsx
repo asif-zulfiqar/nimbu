@@ -1,216 +1,174 @@
 "use client";
-import React, { useRef, useState } from "react";
-import Button from "../Button";
-import Link from "next/link";
+
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import vector from "@/assets/images/vector.png";
+import Button from "../Button";
+import HeroPreview from "./HeroPreview";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const Hero = () => {
+/** `video` is the address of the hero video, or null to show the drawing. */
+const Hero = ({ video }) => {
   const videoRef = useRef(null);
   const headingRef = useRef(null);
   const containerRef = useRef(null);
   const videoContainerRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const togglePlayPause = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
+  const setPlaying = (play) => {
+    const element = videoRef.current;
+    if (!element) {
+      setIsPlaying(play); // the drawing moves only while it "plays"
+    } else if (play) {
+      element.play().catch(() => {}); // the browser may refuse to autoplay
+    } else {
+      element.pause();
     }
   };
 
   useGSAP(() => {
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
-    if (mediaQuery.matches) {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "35% 30%",
-          end: "90% 70%",
-          scrub: 2,
-        },
-      });
+    const media = gsap.matchMedia();
+    const scrollTrigger = {
+      trigger: containerRef.current,
+      start: "35% 30%",
+      end: "90% 70%",
+      scrub: 2,
+    };
 
-      tl.to(headingRef.current, {
-        y: -300,
-        scale: 0,
-        height: 50,
-        opacity: 0,
-        duration: 5,
-        overwrite: true,
-      });
+    media.add(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        gsap
+          .timeline({ scrollTrigger })
+          .to(headingRef.current, {
+            y: -300,
+            scale: 0,
+            height: 50,
+            opacity: 0,
+            duration: 5,
+          })
+          .to(videoContainerRef.current, { y: -140, duration: 5 }, "<");
 
-      tl.to(
-        videoContainerRef.current,
-        {
-          y: -140,
-          duration: 5,
-        },
-        "<"
-      );
-      // Play video when scrolled into view
-      ScrollTrigger.create({
-        trigger: videoContainerRef.current,
-        start: "top 55%",
-        end: "bottom 60%",
-        onEnter: () => {
-          if (videoRef.current) {
-            videoRef.current.play();
-            setIsPlaying(true);
-          }
-        },
-        onLeave: () => {
-          if (videoRef.current) {
-            videoRef.current.pause();
-            setIsPlaying(false);
-          }
-        },
-        onEnterBack: () => {
-          if (videoRef.current) {
-            videoRef.current.play();
-            setIsPlaying(true);
-          }
-        },
-        onLeaveBack: () => {
-          if (videoRef.current) {
-            videoRef.current.pause();
-            setIsPlaying(false);
-          }
-        },
-      });
-    } else {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "35% 30%",
-          end: "90% 70%",
-          scrub: 2,
-        },
-      });
+        // Play the video while it is in view
+        ScrollTrigger.create({
+          trigger: videoContainerRef.current,
+          start: "top 55%",
+          end: "bottom 60%",
+          onToggle: (self) => setPlaying(self.isActive),
+        });
+      }
+    );
 
-      tl.to(headingRef.current, {
-        y: -20,
-        scale: 0.5,
-        duration: 3,
-      });
-
-      tl.to(
-        videoContainerRef.current,
-        {
-          y: -100,
-          duration: 3,
-        },
-        "<"
-      );
-    }
+    media.add(
+      "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        gsap
+          .timeline({ scrollTrigger })
+          .to(headingRef.current, { y: -20, scale: 0.5, duration: 3 })
+          .to(videoContainerRef.current, { y: -100, duration: 3 }, "<");
+      }
+    );
   }, []);
 
   return (
-    <article className="px-4 relative w-full" ref={containerRef}>
-      <section className="bg-[#000] w-full rounded-[20px]">
-        <section className="w-full relative z-[1] hero md:h-screen overflow-hidden">
-          <div className="container mx-auto px-4 pt-10 md:pt-20 relative">
+    <section className="on-dark relative w-full px-4" ref={containerRef}>
+      <div className="w-full rounded-[20px] bg-night">
+        <div className="hero relative z-[1] w-full overflow-hidden md:h-screen">
+          <div className="container relative mx-auto px-4 pt-10 md:pt-20">
             {/* header text start */}
             <div
               ref={headingRef}
               className="px-2 sm:px-0"
               style={{ willChange: "transform, opacity" }}
             >
-              <button className="max-w-[415px] mx-auto p-1 border rounded-full hero_heading flex items-center gap-1 text-sm font-geist text-white">
-                <span className="bg-[#FFFFFF14] py-[2px] px-2 rounded-full flex gap-1">
-                  <span className="block sm:hidden">0</span>
-                  <span className="hidden sm:block">No</span>
-                  upfront cost
+              <Link
+                href="/pricing"
+                className="hero_heading mx-auto flex w-fit max-w-[415px] items-center gap-1 rounded-full border border-line p-1 pr-2 font-geist text-xs text-white min-[360px]:text-sm"
+              >
+                <span className="whitespace-nowrap rounded-full bg-white/10 px-2 py-[2px]">
+                  $0 upfront
                 </span>
-                Starting at $97 / month{" "}
-                <span className="hidden sm:block"> -No upfront cost</span>
+                <span>Plans from $79 / month</span>
                 <ArrowIcon />
-              </button>
-              <h1 className="mt-4 md:mt-6 max-w-[920px] mx-auto text-[38px] md:text-[85px] font-extrabold font-dmsans text-white text-center leading-none">
-                App built in 7 days for $97 a month!
+              </Link>
+              <h1 className="mx-auto mt-4 max-w-[920px] text-center font-dmsans text-[38px] font-extrabold leading-none text-white md:mt-6 md:text-[85px]">
+                Your first app version in two weeks!
               </h1>
-              <p className="mt-4 md:mt-6 text-base font-medium font-geist text-[#8B949E] text-center">
-                Completely risk free with a 7 day money back guarantee
+              <p className="mt-4 text-center font-geist text-base font-medium text-muted-dark md:mt-6">
+                Mobile apps for local businesses, designed and built for you
               </p>
-              <div className="mt-4 md:mt-6 text-center z-10">
-                <Link href="/pricing">
-                  <Button text="View pricing" height="h-[39px]" />
-                </Link>
+              <div className="z-10 mt-4 text-center md:mt-6">
+                <Button
+                  href="/pricing"
+                  text="View pricing"
+                  height="h-[44px] md:h-[39px]"
+                />
               </div>
             </div>
             {/* header text end */}
             {/* video */}
             <div
-              className="relative pt-[54px] mb-[-5rem] md:mb-0"
+              className="relative mb-[-5rem] pt-[54px] md:mb-0"
               ref={videoContainerRef}
               style={{ willChange: "transform, opacity" }}
             >
-              <div className="p-[6px] md:p-3 rounded-lg md:rounded-2xl border border-[#F8F8F82B] max-w-[1040px] 2xl:max-w-[90%] 2xl:w-[90%] relative mx-auto">
-                <video
-                  ref={videoRef}
-                  src="/assets/video/video.mp4"
-                  muted
-                  className="w-full h-auto rounded-md md:rounded-lg"
-                  style={{ willChange: "transform, opacity" }}
-                ></video>
+              <div className="relative mx-auto max-w-[1040px] rounded-lg border border-night-line/20 p-[6px] md:rounded-2xl md:p-3 2xl:w-[90%] 2xl:max-w-[90%]">
+                {video ? (
+                  <video
+                    ref={videoRef}
+                    src={video}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label="Short film about apps made by Nimbu"
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    className="block aspect-video h-auto w-full rounded-md object-cover md:rounded-lg"
+                  ></video>
+                ) : (
+                  <HeroPreview playing={isPlaying} />
+                )}
                 <button
-                  onClick={togglePlayPause}
-                  className="absolute bottom-4 md:bottom-12 right-4 md:right-8 bg-[#494952] hover:bg-[#ffffff22] transition text-white size-8 md:size-16 flex items-center justify-center rounded-full shadow-lg"
+                  type="button"
+                  onClick={() => setPlaying(!isPlaying)}
+                  aria-label={isPlaying ? "Pause" : "Play"}
+                  className="absolute bottom-4 right-4 flex size-11 items-center justify-center rounded-full bg-night-control text-white shadow-lg transition hover:bg-night-glass md:bottom-12 md:right-8 md:size-16"
                 >
-                  {isPlaying ? (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="white"
-                      viewBox="0 0 24 24"
-                      width="24"
-                      height="24"
-                    >
-                      <rect x="6" y="5" width="4" height="14" />
-                      <rect x="14" y="5" width="4" height="14" />
-                    </svg>
-                  ) : (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="white"
-                      viewBox="0 0 24 24"
-                      width="24"
-                      height="24"
-                    >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    className="fill-white"
+                  >
+                    {isPlaying ? (
+                      <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+                    ) : (
                       <path d="M8 5v14l11-7z" />
-                    </svg>
-                  )}
+                    )}
+                  </svg>
                 </button>
               </div>
               {/* vector image */}
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full z-[-1]">
+              <div className="absolute left-1/2 top-0 z-[-1] w-full -translate-x-1/2 transform">
                 <Image
-                  src="/assets/images/vector.png"
-                  width={1455}
-                  height={200}
-                  className="w-full h-[200px] object-cover md:object-contain"
-                  alt="vector"
-                ></Image>
+                  src={vector}
+                  sizes="100vw"
+                  className="h-[200px] w-full object-cover md:object-contain"
+                  alt=""
+                />
               </div>
             </div>
           </div>
-        </section>
-      </section>
-      {/* <div
-        className="absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 w-[calc(100vw-9%)] md:w-[calc(100vw-3%)] h-full z-0 rounded-[20px]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #1b1b1b 100%)",
-        }}
-      ></div> */}
-    </article>
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -219,18 +177,14 @@ export default Hero;
 const ArrowIcon = () => {
   return (
     <svg
-      className="ml-1"
+      aria-hidden="true"
+      className="ml-1 shrink-0 fill-none stroke-white"
       width="8"
       height="13"
       viewBox="0 0 8 13"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      strokeWidth="1.5"
     >
-      <path
-        d="M1.46973 1.5L6.46973 6.5L1.46973 11.5"
-        stroke="white"
-        strokeWidth="1.5"
-      />
+      <path d="M1.46973 1.5L6.46973 6.5L1.46973 11.5" />
     </svg>
   );
 };

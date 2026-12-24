@@ -1,99 +1,86 @@
 "use client";
 
-import React, { useState } from "react";
-import Button from "../Button";
+import { useState } from "react";
 import {
-  MailIcon,
+  CalendarIcon,
   CallIcon,
+  MailIcon,
   RightArrowIcon,
-  SupportIcon,
 } from "@/assets/icons";
+import Button from "../Button";
 import Modal from "../Modal";
 import CallBackModal from "./CallBackModal";
 
+const linkStyle = {
+  variant: "outline",
+  weight: "font-[500]",
+  radius: "rounded-[8px]",
+  width: "w-fit",
+  endIcon: <RightArrowIcon />,
+};
+
 const SpeakSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleCallModalOpen = () => {
-    setIsModalOpen(!isModalOpen);
-  };
+  const closeModal = () => setIsModalOpen(false);
 
   return (
-    <article className="md:container mx-auto px-4 py-12 md:py-[112px]">
-      <section>
-        <h3 className="text-[#23262F] font-dmsans text-center font-[700] md:font-[800] text-3xl md:text-5xl">
-          Prefer to Speak Directly? <br /> We're Just a Click or
-          <br className="block md:hidden" /> Email Away!
-        </h3>
-        <section className="flex lg:flex-row gap-[64px] lg:gap-0 flex-col justify-center lg:justify-between my-[32px] md:my-[60px]">
-          {/* Email Section */}
-          <div className="flex flex-col items-center lg:max-w-[384px] px-5 space-y-[16px]">
-            <MailIcon />
-            <h3 className="text-[20px] font-[700] text-[#111928] font-geist">
-              Email us:
-            </h3>
-            <p className="text-[#6B7280] text-base font-[400] text-center font-geist">
-              Email us for general queries, including marketing and partnership
-              opportunities.
-            </p>
-            <Button
-              text="h1@wapper.io"
-              bg="bg-none border-none text-primary"
-              weight="font-[700]"
-            />
-          </div>
-
-          {/* Call Section */}
-          <div className="flex flex-col items-center lg:max-w-[384px] px-5 space-y-[16px]">
-            <CallIcon />
-            <h3 className="text-[20px] font-[700] text-[#111928] font-geist">
-              Call us:
-            </h3>
-            <p className="text-[#6B7280] text-base font-[400] text-center font-geist">
-              Call us to speak to a member of our team. We are always happy to
-              help.
-            </p>
-            <Button
-              text="Request a Callback"
-              bg="bg-none text-primary"
-              weight="font-[500]"
-              radius="rounded-[8px]"
-              endIcon={<RightArrowIcon />}
-              width="custom-btn w-fit transition-all duration-500 hover:bg-primary hover:text-white"
-              onClick={handleCallModalOpen}
-            />
-          </div>
-
-          {/* Live Support Section */}
-          <div className="flex flex-col items-center lg:max-w-[384px] px-5 space-y-[16px]">
-            <SupportIcon />
-            <h3 className="text-[20px] font-[700] text-[#111928] font-geist">
-              Live Support
-            </h3>
-            <p className="text-[#6B7280] text-base font-[400] text-center font-geist">
-              Start a live chat for instant support from our team. We're ready
-              to help!
-            </p>
-            <Button
-              text="Chat with us"
-              bg="bg-none text-primary"
-              weight="font-[500] transition-all duration-500 hover:bg-primary hover:text-white"
-              radius="rounded-[8px]"
-              endIcon={<RightArrowIcon />}
-              width="custom-btn w-fit"
-            />
-          </div>
-        </section>
-      </section>
+    <section className="mx-auto px-4 py-12 md:container md:py-[112px]">
+      <h2 className="text-center font-dmsans text-3xl font-[700] text-ink md:text-5xl md:font-[800]">
+        Rather Talk It Through? <br /> Choose the Way That Suits You
+      </h2>
+      <div className="my-[32px] flex flex-col justify-center gap-[64px] md:my-[60px] lg:flex-row lg:justify-between lg:gap-0">
+        <Way
+          Icon={MailIcon}
+          title="Write to us"
+          text="Use the contact form for questions, ideas or anything else you would like to know about Nimbu."
+        >
+          <Button href="#message" text="Go to the form" {...linkStyle} />
+        </Way>
+        <Way
+          id="callback"
+          Icon={CallIcon}
+          title="Get a call"
+          text="Leave your number, and somebody from our team calls you to talk about your app."
+        >
+          <Button
+            text="Ask for a callback"
+            onClick={() => setIsModalOpen(true)}
+            {...linkStyle}
+          />
+        </Way>
+        <Way
+          Icon={CalendarIcon}
+          title="Plan a call"
+          text="Would you like a fixed time? Leave your email address, and we find a moment that suits us both."
+        >
+          <Button href="#call" text="Find a time" {...linkStyle} />
+        </Way>
+      </div>
 
       {/* Callback Modal */}
       {isModalOpen && (
-        <Modal onClose={handleCallModalOpen}>
-          <CallBackModal onClose={handleCallModalOpen} />
+        <Modal onClose={closeModal} labelledBy="callback-title">
+          <CallBackModal onClose={closeModal} />
         </Modal>
       )}
-    </article>
+    </section>
   );
 };
 
 export default SpeakSection;
+
+const Way = ({ id, Icon, title, text, children }) => {
+  return (
+    <div
+      id={id}
+      className="flex scroll-mt-32 flex-col items-center space-y-[16px] px-5 lg:max-w-[384px]"
+    >
+      <Icon />
+      <h3 className="font-geist text-[20px] font-[700] text-ink">{title}</h3>
+      <p className="text-center font-geist text-base font-[400] text-muted">
+        {text}
+      </p>
+      {children}
+    </div>
+  );
+};

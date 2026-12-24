@@ -1,35 +1,26 @@
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import React from "react";
-const PricingCardsSec = dynamic(() =>
-  import("@/components/pricing/PricingCardsSec")
-);
+import pricingArch from "@/assets/images/pricing-arch.png";
+import PricingCardsSec from "./PricingCardsSec";
 
 const PricingHero = () => {
   return (
-    <article className="px-4 w-full overflow-hidden">
-      <section className="bg-[#0D0D0D] rounded-2xl md:rounded-[20px] w-full relative">
-        <section className="container px-4 mx-auto pt-[47px] pb-[47px] md:pt-[56px] md:pb-[77px] relative z-10">
-          <h1 className="text-white text-center text-[38px] md:text-[85px] font-bold md:font-extrabold font-dmsans max-w-[900px] mx-auto leading-none">
-            Designed for business teams like yours
+    <section className="on-dark w-full overflow-hidden px-4">
+      <div className="relative w-full rounded-2xl bg-night-form md:rounded-[20px]">
+        <div className="container relative z-10 mx-auto px-4 pb-[47px] pt-[47px] md:pb-[77px] md:pt-[56px]">
+          <h1 className="mx-auto max-w-[900px] text-center font-dmsans text-[38px] font-bold leading-none text-white md:text-[85px] md:font-extrabold">
+            Two simple plans for local businesses
           </h1>
-          <p className="mt-4 md:mt-6 text-[#8B949E] text-base font-medium font-geist text-center max-w-[639px] mx-auto">
-            At Wappr, we design and build apps that merge innovation and
-            technology to create lasting value and drive growth.
+          <p className="mx-auto mt-4 max-w-[639px] text-center font-geist text-base font-medium text-muted-dark md:mt-6">
+            Nimbu designs, builds and looks after your app for one steady price.
+            Choose what you need today and move up when you grow.
           </p>
           <PricingCardsSec />
-        </section>
-        <section className="absolute bottom-0 left-0 right-0 w-full hidden lg:block z-0">
-          <Image
-            src="/assets/images/pricing-hero.png"
-            width={1551}
-            height={450}
-            className="w-full mt-0 lg:mt-[-3rem] xl:mt-[-7rem]"
-            alt={`image`}
-          ></Image>
-        </section>
-      </section>
-    </article>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 z-0 hidden w-full lg:block">
+          <Image src={pricingArch} sizes="100vw" className="w-full" alt="" />
+        </div>
+      </div>
+    </section>
   );
 };
 

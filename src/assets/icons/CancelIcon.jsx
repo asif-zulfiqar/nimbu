@@ -1,8 +1,7 @@
-import React from "react";
-
 const CancelIcon = () => {
   return (
     <svg
+      aria-hidden="true"
       width="48"
       height="48"
       viewBox="0 0 48 48"
@@ -15,7 +14,7 @@ const CancelIcon = () => {
           height="32"
           rx="16"
           transform="matrix(1 0 0 -1 8 32)"
-          fill="#FCFCFD"
+          className="fill-surface"
           fillOpacity="0.1"
         />
         <g clipPath="url(#clip0_125_2926)">
@@ -23,7 +22,7 @@ const CancelIcon = () => {
             fillRule="evenodd"
             clipRule="evenodd"
             d="M17.2929 9.29289C17.6834 8.90237 18.3166 8.90237 18.7071 9.29289L24 14.5858L29.2929 9.29289C29.6834 8.90237 30.3166 8.90237 30.7071 9.29289C31.0976 9.68342 31.0976 10.3166 30.7071 10.7071L25.4142 16L30.7071 21.2929C31.0976 21.6834 31.0976 22.3166 30.7071 22.7071C30.3166 23.0976 29.6834 23.0976 29.2929 22.7071L24 17.4142L18.7071 22.7071C18.3166 23.0976 17.6834 23.0976 17.2929 22.7071C16.9024 22.3166 16.9024 21.6834 17.2929 21.2929L22.5858 16L17.2929 10.7071C16.9024 10.3166 16.9024 9.68342 17.2929 9.29289Z"
-            fill="#FCFCFD"
+            className="fill-surface"
           />
         </g>
       </g>

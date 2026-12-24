@@ -1,55 +1,18 @@
-import Logo from "@/assets/icons/Logo";
-import HamburgerIcon from "@/assets/icons/HamburgerIcon";
-import CrossIcon from "@/assets/icons/CrossIcon";
-import ChatIcon from "./icons/footer/ChatIcon";
-import PhoneIcon from "./icons/footer/PhoneIcon";
-import ScheduleIcon from "./icons/footer/ScheduleIcon";
-import InstagramIcon from "./icons/footer/InstagramIcon";
-import LinkedInIcon from "./icons/footer/LinkedInIcon";
-import FacebookIcon from "./icons/footer/FacebookIcon";
-import XIcon from "./icons/footer/XIcon";
-import CancelIcon from "./icons/CancelIcon";
-import SubmitIcon from "./icons/form/SubmitIcon";
-import GoogleIcon from "./icons/form/GoogleIcon";
-import MsIcon from "./icons/form/MsIcon";
-import SettingIcon from "./icons/form/SettingIcon";
-import FormPhoneIcon from "./icons/form/FormPhoneIcon";
-import CheckIcon from "./icons/home/CheckIcon";
-import CheckedIcon from "./icons/pricing/CheckedIcon";
-import RightArrowIcon from "./icons/RightArrowIcon";
-import CallIcon from "./icons/contact/CallIcon";
-import MailIcon from "./icons/contact/MailIcon";
-import SupportIcon from "./icons/contact/SupportIcon";
-import MessageIcon from "./icons/contact/MessageIcon";
-import TimerIcon from "./icons/home/TimerIcon";
-import AppIcon from "./icons/home/AppIcon";
-import PublishIcon from "./icons/home/PublishIcon";
-
-export {
-  Logo,
-  HamburgerIcon,
-  CrossIcon,
-  ChatIcon,
-  PhoneIcon,
-  ScheduleIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  FacebookIcon,
-  XIcon,
-  CancelIcon,
-  SubmitIcon,
-  GoogleIcon,
-  MsIcon,
-  SettingIcon,
-  FormPhoneIcon,
-  CheckIcon,
-  CheckedIcon,
-  RightArrowIcon,
-  CallIcon,
-  MailIcon,
-  SupportIcon,
-  MessageIcon,
-  TimerIcon,
-  AppIcon,
-  PublishIcon,
-};
+export { default as CalendarIcon } from "./icons/contact/CalendarIcon";
+export { default as CallIcon } from "./icons/contact/CallIcon";
+export { default as MailIcon } from "./icons/contact/MailIcon";
+export { default as MessageIcon } from "./icons/contact/MessageIcon";
+export { default as ChatIcon } from "./icons/footer/ChatIcon";
+export { default as PhoneIcon } from "./icons/footer/PhoneIcon";
+export { default as ScheduleIcon } from "./icons/footer/ScheduleIcon";
+export { default as FormMailIcon } from "./icons/form/FormMailIcon";
+export { default as SettingIcon } from "./icons/form/SettingIcon";
+export { default as AppIcon } from "./icons/home/AppIcon";
+export { default as CheckIcon } from "./icons/home/CheckIcon";
+export { default as PublishIcon } from "./icons/home/PublishIcon";
+export { default as TimerIcon } from "./icons/home/TimerIcon";
+export { default as CheckedIcon } from "./icons/pricing/CheckedIcon";
+export { default as CancelIcon } from "./icons/CancelIcon";
+export { default as CrossIcon } from "./icons/CrossIcon";
+export { default as HamburgerIcon } from "./icons/HamburgerIcon";
+export { default as RightArrowIcon } from "./icons/RightArrowIcon";

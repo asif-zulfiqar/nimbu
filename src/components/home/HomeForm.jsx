@@ -1,83 +1,86 @@
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
+"use client";
+
+import { useForm } from "@/lib/useForm";
 import Button from "../Button";
-import Modal from "../Modal";
-const Input = dynamic(() => import("@/components/Input"));
+import Field from "../Field";
+import { FormFailed, ThankYou } from "../FormMessage";
+
+const rules = {
+  firstName: { required: "Enter your first name" },
+  lastName: { required: "Enter your last name" },
+  email: { required: "Enter your email address", format: "email" },
+  phone: { required: "Enter your phone number", format: "phone" },
+};
+
+const fields = [
+  {
+    name: "firstName",
+    label: "First name",
+    placeholder: "Your first name",
+    autoComplete: "given-name",
+  },
+  {
+    name: "lastName",
+    label: "Last name",
+    placeholder: "Your last name",
+    autoComplete: "family-name",
+  },
+  {
+    name: "email",
+    label: "Email",
+    placeholder: "name@example.com",
+    type: "email",
+    autoComplete: "email",
+  },
+  {
+    name: "phone",
+    label: "Phone number",
+    placeholder: "Your phone number",
+    type: "tel",
+    autoComplete: "tel",
+  },
+];
 
 const HomeForm = () => {
-  const [modal, setModal] = useState(false);
-  const [formValues, setFormValues] = useState({
-    name: "",
-    lastName: "",
-    email: "",
-    phone: "",
-  });
+  const { field, formProps, sent, sending, failed } = useForm("order", rules);
 
-  const handleFormValues = (e) => {
-    setFormValues({ ...formValues, [e.target.name]: e.target.value });
-  };
-
-  const handleForm = (e) => {
-    e.preventDefault();
-    // setModal(true)
-  };
   return (
-    <div className="rounded-[30px] p-px bg-gradient-to-b from-[#f8f8f86e] to-[#191919] to-[90%]">
-      <form
-        onSubmit={handleForm}
-        className="bg-[#242424] rounded-[30px] py-4 px-4 md:py-[40px] md:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 relative z-10"
-      >
-        <div className="md:col-span-6">
-          <Input
-            label="Name"
-            name="name"
-            placeholder="Enter name"
-            onChange={(e) => handleFormValues(e)}
+    <div className="relative z-10 rounded-[30px] bg-gradient-to-b from-night-line/40 to-night-section to-[90%] p-px">
+      <div className="rounded-[30px] bg-night-card px-4 py-4 md:px-8 md:py-[40px]">
+        {sent ? (
+          <ThankYou
+            title="Thank you!"
+            text="The next step is a first conversation about your app."
           />
-        </div>
-        <div className="md:col-span-6">
-          <Input
-            label="Last name"
-            name="lastName"
-            placeholder="Enter last name"
-            onChange={(e) => handleFormValues(e)}
-          />
-        </div>
-        <div className="md:col-span-6">
-          <Input
-            label="Email"
-            name="email"
-            placeholder="Enter email"
-            onChange={(e) => handleFormValues(e)}
-          />
-        </div>
-        <div className="md:col-span-6">
-          <Input
-            label="Phone Number"
-            name="phone"
-            placeholder="Enter phone number"
-            onChange={(e) => handleFormValues(e)}
-          />
-        </div>
-        <p className="md:col-span-12 text-[#8B949E] text-xs md:text-lg font-geist">
-          By submitting this form you agree to our terms and conditions and
-          privacy policy.
-        </p>
-        <div className="md:col-span-12 grid place-items-center">
-          <Button
-            text="Order now"
-            width="w-full sm:w-[164px]"
-            textSize="text-base md:text-[22px]"
-            weight="font-medium"
-            height="h-[48px] md:h-[66px]"
-          />
-        </div>
-      </form>
-      {modal && (
-        <Modal bg="bg-[#1C1C1D]" onClose={() => setModal(false)}>
-          cards
-        </Modal>
-      )}
+        ) : (
+          <form
+            {...formProps}
+            className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10"
+          >
+            {fields.map(({ name, ...rest }) => (
+              <div className="md:col-span-6" key={name}>
+                <Field {...field(name)} {...rest} />
+              </div>
+            ))}
+            <p className="font-geist text-xs text-muted-dark md:col-span-12 md:text-lg">
+              We need all four fields (*) to plan the first conversation with
+              you.
+            </p>
+            <div className="grid place-items-center gap-4 md:col-span-12">
+              <Button
+                type="submit"
+                disabled={sending}
+                text="Start now"
+                width="w-full sm:w-[164px]"
+                textSize="text-base md:text-[22px]"
+                weight="font-medium"
+                height="h-[48px] md:h-[66px]"
+              />
+              {failed && <FormFailed />}
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   );
 };

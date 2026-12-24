@@ -1,8 +1,7 @@
-import React from "react";
-
 const SettingIcon = () => {
   return (
     <svg
+      aria-hidden="true"
       width="81"
       height="80"
       viewBox="0 0 81 80"
@@ -28,8 +27,8 @@ const SettingIcon = () => {
           gradientUnits="userSpaceOnUse"
           gradientTransform="translate(16.1259 14.6894) rotate(69.5343) scale(69.7106 67.4859)"
         >
-          <stop stopColor="#F8F8F8" />
-          <stop offset="1" stopColor="#F8F8F8" stopOpacity="0" />
+          <stop className="[stop-color:rgb(var(--night-line))]" />
+          <stop offset="1" className="[stop-color:rgb(var(--night-line))]" stopOpacity="0" />
         </radialGradient>
         <radialGradient
           id="paint1_radial_24_635"
@@ -39,8 +38,8 @@ const SettingIcon = () => {
           gradientUnits="userSpaceOnUse"
           gradientTransform="translate(16.1259 14.6894) rotate(69.5343) scale(69.7106 67.4859)"
         >
-          <stop stopColor="#F8F8F8" />
-          <stop offset="1" stopColor="#F8F8F8" stopOpacity="0" />
+          <stop className="[stop-color:rgb(var(--night-line))]" />
+          <stop offset="1" className="[stop-color:rgb(var(--night-line))]" stopOpacity="0" />
         </radialGradient>
         <clipPath id="clip0_24_635">
           <rect

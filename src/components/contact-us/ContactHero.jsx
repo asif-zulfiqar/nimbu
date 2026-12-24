@@ -1,74 +1,120 @@
 "use client";
 
-import React from "react";
-import Input from "../Input";
-import Button from "../Button";
 import Image from "next/image";
-import Textarea from "../Textarea";
+import vector from "@/assets/images/vector.png";
+import { useForm } from "@/lib/useForm";
+import Button from "../Button";
+import Field from "../Field";
+import { FormFailed, ThankYou } from "../FormMessage";
+
+const rules = {
+  name: { required: "Enter your name" },
+  email: { required: "Enter your email address", format: "email" },
+  phone: { format: "phone" },
+  company: {},
+  website: { format: "website" },
+  message: { required: "Tell us in a few words what you need" },
+};
+
+const fields = [
+  {
+    name: "name",
+    label: "Name",
+    placeholder: "Your name",
+    autoComplete: "name",
+  },
+  {
+    name: "email",
+    label: "Email",
+    placeholder: "name@example.com",
+    type: "email",
+    autoComplete: "email",
+  },
+  {
+    name: "phone",
+    label: "Phone number",
+    placeholder: "Your phone number",
+    type: "tel",
+    autoComplete: "tel",
+  },
+  {
+    name: "company",
+    label: "Business name",
+    placeholder: "Your business",
+    autoComplete: "organization",
+  },
+  {
+    name: "website",
+    label: "Website",
+    placeholder: "example.com",
+    inputMode: "url",
+    autoComplete: "url",
+  },
+  {
+    name: "message",
+    label: "Message",
+    placeholder: "What should your app do?",
+    multiline: true,
+  },
+];
 
 const ContactHero = () => {
+  const { field, formProps, sent, sending, failed } = useForm("contact", rules);
+
   return (
-    <article className="w-full px-4 pb-5 md:pb-0">
-      <section className="bg-black rounded-[20px] w-full relative">
-        <div className="absolute bottom-[-130px] left-1/2 transform -translate-x-1/2 w-full hidden md:block">
-          <Image
-            src="/assets/images/vector.png"
-            width={1455}
-            height={200}
-            alt="vector"
-          />
+    <section className="on-dark w-full px-4 pb-5 md:pb-0">
+      <div className="relative w-full overflow-hidden rounded-[20px] bg-night">
+        <div className="absolute bottom-[-130px] left-1/2 hidden w-full -translate-x-1/2 transform md:block">
+          <Image src={vector} sizes="100vw" className="mx-auto" alt="" />
         </div>
-        <div className="md:container mx-auto px-4 py-12 md:py-20">
-          <section className="grid xl:grid-cols-2 grid-cols-1 gap-4 justify-between">
-            <div className="space-y-[16px] md:space-y-[24px] max-w-[611px]">
-              <h1 className="font-dmsans text-[38px] md:text-[76px] font-[700] md:font-[800] leading-[38px] md:leading-[68.4px] text-white text-center md:text-left">
-                We're Here to Help - Let's Talk About Your App!
+        <div className="relative mx-auto px-4 py-12 md:container md:py-20">
+          <div className="grid grid-cols-1 justify-between gap-4 xl:grid-cols-2">
+            <div className="max-w-[611px] space-y-[16px] md:space-y-[24px]">
+              <h1 className="text-center font-dmsans text-[38px] font-[700] leading-[38px] text-white md:text-left md:text-[76px] md:font-[800] md:leading-[68.4px]">
+                Tell Us About Your Business and Your App
               </h1>
-              <p className="text-[#8B949E] font-geist text-[17.16px] leading-[24.02px] font-[500] text-center md:text-left max-w-[611px]">
-                Got questions or ready to start your app journey? Our team is
-                available 7 days a week to provide expert advice and support
-                tailored to your business needs.
+              <p className="max-w-[611px] text-center font-geist text-[17.16px] font-[500] leading-[24.02px] text-muted-dark md:text-left">
+                A clear plan or only a first idea: both are a good place to
+                start. Write a few lines about your business, and we will tell
+                you honestly what an app can do for it.
               </p>
             </div>
-            <div className="rounded-[20px] p-px bg-gradient-to-b from-[#f8f8f86e] to-[#191919] to-[90%]">
-              <form className="space-y-4 bg-[#0C0C0C] backdrop-blur-lg px-[22.36px] py-[28px] rounded-[21px] w-full">
-                <Input label="Name" placeholder="Enter name" type="text" />
-                <Input label="Email" placeholder="Enter mail" type="email" />
-                <Input
-                  label="Phone Number"
-                  placeholder="Enter phone number"
-                  type="number"
-                />
-                <Input
-                  label="Company Name"
-                  placeholder="Enter business name"
-                  type="text"
-                />
-                <Input
-                  label="Website"
-                  placeholder="Enter website"
-                  type="text"
-                />
-                <Textarea label="Message" placeholder="Enter message" />
-                <div className="space-y-4">
-                  <p className="text-[#8B949E] text-xs md:text-base">
-                    By submitting this form you agree to our terms and
-                    conditions and our Privacy Policy, which explains how we may
-                    collect, use and disclose your personal information,
-                    including to third parties.
-                  </p>
-                  <Button
-                    text="Send message"
-                    width="w-full"
-                    height="h-[48px]"
+            <div
+              id="message"
+              className="scroll-mt-24 rounded-[20px] bg-gradient-to-b from-night-line/40 to-night-section to-[90%] p-px"
+            >
+              <div className="h-full w-full rounded-[20px] bg-night-form px-[22.36px] py-[28px] backdrop-blur-lg">
+                {sent ? (
+                  <ThankYou
+                    title="Thank you for your message!"
+                    text="The next step is a first conversation about your app."
                   />
-                </div>
-              </form>
+                ) : (
+                  <form {...formProps} className="space-y-4">
+                    {fields.map(({ name, ...rest }) => (
+                      <Field key={name} {...field(name)} {...rest} />
+                    ))}
+                    <div className="space-y-4">
+                      <p className="font-geist text-xs text-muted-dark md:text-base">
+                        Fields with a star (*) are needed. The others help us to
+                        prepare a better answer.
+                      </p>
+                      <Button
+                        type="submit"
+                        disabled={sending}
+                        text="Send message"
+                        width="w-full"
+                      />
+                      {failed && <FormFailed />}
+                    </div>
+                  </form>
+                )}
+              </div>
             </div>
-          </section>
+          </div>
         </div>
-      </section>
-    </article>
+      </div>
+    </section>
   );
 };
 

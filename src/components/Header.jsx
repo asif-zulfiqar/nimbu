@@ -1,121 +1,116 @@
 "use client";
-import { usePathname } from "next/navigation";
-import { CrossIcon, HamburgerIcon, Logo } from "@/assets/icons";
+
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { CrossIcon, HamburgerIcon } from "@/assets/icons";
 import Button from "./Button";
-import Modal from "./Modal";
-import Login from "./auth/Login";
+import { pauseLenis, resumeLenis } from "./LenisScrollWrapper";
+import Logo from "./Logo";
 
 const pages = [
-  {
-    title: "Home",
-    route: "/",
-  },
-  {
-    title: "Industries",
-    route: "/industries",
-  },
-  // {
-  //   title: "Features",
-  //   route: "/features",
-  // },
-  {
-    title: "Contact us",
-    route: "/contact-us",
-  },
+  { title: "Home", route: "/" },
+  { title: "Industries", route: "/industries" },
+  { title: "Contact us", route: "/contact-us" },
 ];
 
 const Header = () => {
   const pathname = usePathname();
-  const [menuOpen, setIsMenuOpen] = useState(false);
-  const menuOpenHandler = () => setIsMenuOpen(!menuOpen);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-
-  const authModalOpenHandler = () => setAuthModalOpen(true);
-  const authModalCloseHandler = () => setAuthModalOpen(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const close = () => setMenuOpen(false);
 
   useEffect(() => {
-    if (menuOpen || authModalOpen) {
-      window.document.body.style.overflowY = "hidden";
-    } else {
-      window.document.body.style.overflowY = "scroll";
-    }
-  }, [menuOpen, authModalOpen]);
+    if (!menuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => setMenuOpen(false);
+    pauseLenis();
+    document.documentElement.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    wide.addEventListener("change", onWide);
+    return () => {
+      resumeLenis();
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="w-full bg-white max-lg:sticky max-lg:top-[-1px] z-50">
-      <article className="container mx-auto px-4">
-        <section className="h-[80px] flex items-center justify-between">
+    <header className="z-50 w-full bg-white max-lg:sticky max-lg:top-[-1px]">
+      <div className="container mx-auto px-4">
+        <div className="flex h-[80px] items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-2 font-extrabold text-lg md:text-[24px] font-poppins lg:min-w-[250px]"
+            aria-label="Nimbu, home"
+            className="flex items-center gap-2 font-poppins text-lg font-extrabold md:text-[24px] lg:min-w-[250px]"
           >
             <Logo />
-            wappr.
           </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="-mr-3 grid size-11 place-items-center lg:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <CrossIcon /> : <HamburgerIcon />}
+          </button>
           {/* Navigation links */}
           <div
-            className={`fixed lg:contents top-[70px] left-0 right-0 bottom-0 bg-white/30 backdrop-blur-[2px] transition-opacity duration-500 z-[99] ${
-              menuOpen
-                ? "opacity-100 visible"
-                : "opacity-0 invisible lg:opacity-100 lg:visible"
+            id="menu"
+            className={`fixed bottom-0 left-0 right-0 top-[70px] z-[99] bg-white/30 backdrop-blur-[2px] transition-[opacity,visibility] duration-500 lg:contents ${
+              menuOpen ? "visible opacity-100" : "invisible opacity-0"
             }`}
           >
-            <div
-              className={`fixed lg:contents bg-white top-0 right-0 w-full px-4 pt-6 pb-4 rounded-b-[24px] ${
-                menuOpen ? "h-auto" : "h-0 lg:h-auto"
-              }`}
-            >
-              <div className="flex flex-col lg:flex-row items-center gap-6">
-                {pages.map((page, i) => (
+            <div className="fixed right-0 top-0 w-full rounded-b-[24px] bg-white px-4 pb-4 pt-6 lg:contents">
+              <nav
+                aria-label="Main"
+                className="flex flex-col items-center gap-6 lg:visible lg:flex-row"
+              >
+                {pages.map((page) => (
                   <Link
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={close}
                     href={page.route}
-                    key={i}
-                    className={`text-xl lg:text-sm font-geist transition duration-300 ${
+                    key={page.route}
+                    aria-current={pathname === page.route ? "page" : undefined}
+                    className={`font-geist text-xl transition duration-300 lg:text-sm ${
                       pathname === page.route
-                        ? "text-black font-bold"
-                        : "text-[#777E90] hover:text-black font-semibold lg:font-medium"
+                        ? "font-bold text-ink"
+                        : "font-semibold text-muted hover:text-ink lg:font-medium"
                     }`}
                   >
                     {page.title}
                   </Link>
                 ))}
-              </div>
-              <div className="flex flex-col-reverse lg:flex-row items-center gap-4 mt-8 lg:mt-0">
-                <Link href="/pricing" className="w-full text-center lg:w-auto">
-                  <Button
-                    onClick={() => setIsMenuOpen(false)}
-                    text="View pricing"
-                    bg="bg-transparent text-primary transition-all duration-500 hover:bg-primary hover:text-white"
-                  />
-                </Link>
+              </nav>
+              <div className="mt-8 flex flex-col-reverse items-center gap-4 lg:visible lg:mt-0 lg:flex-row">
                 <Button
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    authModalOpenHandler();
-                  }}
-                  text="Login"
-                  width="w-full sm:w-[110px]"
+                  href="/pricing"
+                  onClick={close}
+                  text="View pricing"
+                  variant="outline"
+                  width="w-full lg:w-auto"
+                />
+                <Button
+                  href="/contact-us"
+                  onClick={close}
+                  text="Get started"
+                  width="w-full lg:w-auto"
                 />
               </div>
             </div>
           </div>
-          {/* Hambarger */}
-          <div
-            className="block lg:hidden cursor-pointer"
-            onClick={menuOpenHandler}
-          >
-            {menuOpen ? <CrossIcon /> : <HamburgerIcon />}
-          </div>
-        </section>
-      </article>
-      {authModalOpen && (
-        <Modal onClose={authModalCloseHandler}>
-          <Login />
-        </Modal>
-      )}
+        </div>
+      </div>
     </header>
   );
 };

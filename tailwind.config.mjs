@@ -1,30 +1,48 @@
-/* eslint-disable import/no-anonymous-default-export */
+/** Colour names; their values are in src/app/globals.css. */
+const names = [
+  "brand",
+  "brand-tint",
+  "accent",
+  "ink",
+  "muted",
+  "muted-dark",
+  "surface",
+  "surface-tint",
+  "tile",
+  "line",
+  "line-strong",
+  "night",
+  "night-section",
+  "night-card",
+  "night-form",
+  "night-glass",
+  "night-control",
+  "night-line",
+  "art-pink",
+  "art-purple",
+  "danger",
+  "danger-dark",
+];
+
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+const config = {
+  content: ["./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      colors: {
-        background: {
-          bgWhite: "var(--bg-white)",
-          blackDark: "var(--bg-black-dark)",
-          grad: "linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 88.89%)",
-        },
-        primary: "var(--primary)",
-      },
+      colors: Object.fromEntries(
+        names.map((name) => [name, `rgb(var(--${name}) / <alpha-value>)`])
+      ),
       fontFamily: {
-        poppins: "var(--poppins)",
-        dmsans: "var(--dm-sans)",
-        geist: "var(--giest)",
+        poppins: ["var(--font-poppins)", "sans-serif"],
+        dmsans: ["var(--font-dm-sans)", "sans-serif"],
+        geist: ["var(--font-geist)", "sans-serif"],
       },
       boxShadow: {
-        imageShadow: "0px 14px 22px 0px #00000008",
+        imageShadow: "0px 14px 22px 0px rgb(var(--night) / 0.03)",
       },
     },
   },
   plugins: [],
 };
+
+export default config;

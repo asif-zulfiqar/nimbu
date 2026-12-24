@@ -1,23 +1,22 @@
-"use client";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import BrandsSection from "@/components/home/BrandsSection";
+import BusinessSec from "@/components/home/BusinessSec";
+import BusinessSecForMobile from "@/components/home/BusinessSecForMobile";
+import FormSection from "@/components/home/FormSection";
+import Hero from "@/components/home/Hero";
+import HowItWorks from "@/components/home/HowItWorks";
+import PaymentSection from "@/components/home/PaymentSection";
+import TransformSec from "@/components/home/TransformSec";
 
-import dynamic from "next/dynamic";
-const Hero = dynamic(() => import("@/components/home/Hero"));
-const TransformSec = dynamic(() => import("@/components/home/TransformSec"));
-const HowItWorks = dynamic(() => import("@/components/home/HowItWorks"));
-const FormSection = dynamic(() => import("@/components/home/FormSection"));
-const BrandsSection = dynamic(() => import("@/components/home/BrandsSection"));
-const PaymentSection = dynamic(() =>
-  import("@/components/home/PaymentSection")
-);
-const BusinessSec = dynamic(() => import("@/components/home/BusinessSec"));
-const BusinessSecForMobile = dynamic(() =>
-  import("@/components/home/BusinessSecForMobile")
-);
+// Checked when the site is built. Without the file the hero shows a drawing.
+const heroVideo = "/video/hero.mp4";
+const hasHeroVideo = existsSync(join(process.cwd(), "public", heroVideo));
 
 const Home = () => {
   return (
     <>
-      <Hero />
+      <Hero video={hasHeroVideo ? heroVideo : null} />
       <BrandsSection />
       <HowItWorks />
       <TransformSec />

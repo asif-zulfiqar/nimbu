@@ -1,42 +1,51 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { CancelIcon } from "@/assets/icons";
-import React, { useEffect } from "react";
 import { pauseLenis, resumeLenis } from "./LenisScrollWrapper";
 
-const Modal = ({ children, onClose, width, bg }) => {
-  useEffect(() => {
-    pauseLenis();
+const Modal = ({ children, onClose, labelledBy }) => {
+  const ref = useRef(null);
 
+  useEffect(() => {
+    const dialog = ref.current;
+    pauseLenis();
+    dialog.showModal();
+    document.documentElement.style.overflow = "hidden";
     return () => {
+      dialog.close();
+      document.documentElement.style.overflow = "";
       resumeLenis();
     };
   }, []);
+
   return (
-    <section className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0D10C9] bg-opacity-50 overflow-y-scroll scroll-0 w-screen h-screen py-10">
-      <section className="grid place-items-center h-full">
-        <section
-          className={`relative ${
-            width ? width : "w-[311px] sm:w-[544px] md:w-[700px]"
-          }`}
-        >
-          <div
-            className="absolute top-[-30px] right-[-40px] cursor-pointer"
-            onClick={() => {
-              onClose();
-              resumeLenis();
-            }}
+    <dialog
+      ref={ref}
+      aria-labelledby={labelledBy}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      data-lenis-prevent
+      className="scroll-0 fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-night-form/80 py-14"
+    >
+      <div className="grid min-h-full place-items-center">
+        <div className="relative w-[min(311px,calc(100vw-32px))] sm:w-[544px] md:w-[700px]">
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="on-dark absolute right-[-8px] top-[-46px] rounded-full sm:right-[-40px] sm:top-[-30px]"
           >
             <CancelIcon />
-          </div>
-          <div
-            className={`shadow-2xl shadow-[#0F0F0F1A] border border-[#F8F8F8] rounded-2xl p-5 w-full ${
-              bg ? bg : "bg-[#FCFCFD]"
-            }`}
-          >
+          </button>
+          <div className="w-full rounded-2xl border border-tile bg-surface p-5 shadow-2xl shadow-night/10">
             {children}
           </div>
-        </section>
-      </section>
-    </section>
+        </div>
+      </div>
+    </dialog>
   );
 };
 
